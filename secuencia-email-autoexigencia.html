@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secuencia Email · Cuaderno Autoexigencia · Lucía Lara Psicología</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5ede2;
+    --cream-dark: #ecdcc8;
+    --beige: #e8d5c4;
+    --sand: #c9a88a;
+    --sand-dark: #a8845f;
+    --brown: #7a5c3e;
+    --brown-dark: #5c4028;
+    --text: #2c1f12;
+    --text-mid: #6b4e32;
+    --text-light: #9e7a58;
+    --white: #fdfaf6;
+    --purple: #534AB7;
+    --purple-light: #EEEDFE;
+    --blue: #185FA5;
+    --blue-light: #E6F1FB;
+    --amber: #854F0B;
+    --amber-light: #FAEEDA;
+    --coral: #993C1D;
+    --coral-light: #FAECE7;
+    --green: #0F6E56;
+    --green-light: #E1F5EE;
+    --warn: #EF9F27;
+    --bad: #E24B4A;
+    --ok: #1D9E75;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background: var(--white);
+    border-bottom: 1px solid var(--beige);
+    padding: 28px 48px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  .header-left {}
+  .brand-tag {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--sand-dark);
+    margin-bottom: 6px;
+  }
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.15;
+  }
+  .header h1 em {
+    font-style: italic;
+    color: var(--brown);
+  }
+  .header-meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .meta-pill {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: var(--beige);
+    color: var(--brown);
+    border: 1px solid var(--sand);
+    white-space: nowrap;
+  }
+
+  /* ─── MAIN LAYOUT ─── */
+  .main {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 0;
+    min-height: calc(100vh - 90px);
+  }
+
+  /* ─── FLOW CANVAS ─── */
+  .flow-canvas {
+    padding: 40px 40px 60px;
+    border-right: 1px solid var(--beige);
+    background: var(--cream);
+    position: relative;
+  }
+
+  .flow-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 16px;
+  }
+
+  .flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* TRIGGER */
+  .trigger-node {
+    width: 380px;
+    background: var(--white);
+    border: 1.5px solid var(--purple);
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: default;
+    box-shadow: 0 2px 12px rgba(83,74,183,.08);
+  }
+  .trigger-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--purple);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .trigger-icon svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; }
+  .trigger-name { font-size: 13px; font-weight: 600; color: #3C3489; }
+  .trigger-sub { font-size: 11px; color: var(--purple); margin-top: 2px; }
+
+  /* CONNECTOR */
+  .conn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 52px;
+    position: relative;
+  }
+  .conn-line { width: 2px; flex: 1; background: var(--sand); }
+  .conn-lbl {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--cream);
+    border: 1px solid var(--sand);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-light);
+    letter-spacing: .04em;
+    white-space: nowrap;
+    z-index: 2;
+  }
+  .conn-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sand); flex-shrink: 0; }
+
+  /* EMAIL CARD */
+  .email-card {
+    width: 380px;
+    background: var(--white);
+    border: 1px solid var(--beige);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow .2s, border-color .2s;
+    cursor: pointer;
+  }
+  .email-card:hover {
+    box-shadow: 0 4px 20px rgba(122,92,62,.1);
+    border-color: var(--sand);
+  }
+  .email-card.active {
+    border-color: var(--sand-dark);
+    box-shadow: 0 4px 20px rgba(122,92,62,.15);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px 12px;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .card-icon {
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .card-icon svg { width: 16px; height: 16px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; }
+  .card-info { flex: 1; min-width: 0; }
+  .card-name { font-size: 12px; font-weight: 600; color: var(--text); }
+  .card-type { font-size: 10px; color: var(--text-light); margin-top: 1px; }
+  .day-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .card-body { padding: 12px 16px 14px; }
+  .card-subject {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--brown);
+    line-height: 1.4;
+    padding: 8px 10px;
+    background: var(--cream);
+    border-left: 3px solid var(--sand);
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 10px;
+  }
+  .detail { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 5px; }
+  .det-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+  .det-text { font-size: 11px; color: var(--text-mid); line-height: 1.5; }
+
+  .tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
+  .tag {
+    font-size: 10px; font-weight: 500;
+    padding: 2px 9px;
+    border-radius: 20px;
+    border: 1px solid;
+  }
+  .t-ok  { background: var(--green-light);  color: var(--green);  border-color: #5DCAA5; }
+  .t-warn{ background: var(--amber-light);  color: var(--amber);  border-color: var(--warn); }
+  .t-bad { background: var(--coral-light);  color: var(--coral);  border-color: #F0997B; }
+
+  /* BRANCH */
+  .branch-area {
+    width: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .branch-h { width: 60%; height: 2px; background: var(--sand); }
+  .branch-cols { display: flex; gap: 12px; width: 100%; }
+  .branch-col { flex: 1; display: flex; flex-direction: column; align-items: center; }
+  .branch-v { width: 2px; height: 24px; background: var(--sand); }
+  .branch-label {
+    font-size: 10px; font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-bottom: 6px;
+    white-space: nowrap;
+  }
+  .branch-end {
+    width: 100%;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .branch-ok  { background: var(--green-light);  border: 1px solid #5DCAA5; }
+  .branch-ok .be-name  { font-weight: 600; color: var(--green); font-size: 12px; }
+  .branch-ok .be-sub   { color: var(--green); margin-top: 2px; }
+  .branch-miss { background: var(--white); border: 1.5px dashed #F0997B; cursor: pointer; }
+  .branch-miss:hover { background: var(--coral-light); }
+  .branch-miss .be-name { font-weight: 600; color: var(--text); font-size: 12px; }
+  .branch-miss .be-sub  { color: var(--coral); margin-top: 2px; }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar {
+    background: var(--white);
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    overflow-y: auto;
+  }
+
+  .sidebar-section {}
+  .sb-title {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+
+  /* EMAIL DETAIL PANEL */
+  .detail-panel {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .detail-panel.visible { display: flex; }
+
+  .dp-subject {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--brown-dark);
+    line-height: 1.4;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .dp-goal-label { font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-light); margin-bottom: 4px; }
+  .dp-goal { font-size: 12px; color: var(--text-mid); line-height: 1.6; }
+  .dp-body-label { font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-light); margin-top: 4px; margin-bottom: 6px; }
+  .dp-body {
+    font-size: 11.5px;
+    color: var(--text);
+    line-height: 1.7;
+    white-space: pre-line;
+    background: var(--cream);
+    padding: 12px 14px;
+    border-radius: 8px;
+    border-left: 3px solid var(--sand);
+    max-height: 380px;
+    overflow-y: auto;
+  }
+  .dp-body::-webkit-scrollbar { width: 4px; }
+  .dp-body::-webkit-scrollbar-thumb { background: var(--sand); border-radius: 2px; }
+
+  .dp-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+    gap: 10px;
+  }
+  .dp-empty-icon { font-size: 28px; opacity: .3; }
+  .dp-empty p { font-size: 12px; color: var(--text-light); line-height: 1.6; }
+
+  /* IMPROVEMENTS */
+  .improvement {
+    border-left: 3px solid;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    cursor: default;
+    transition: opacity .15s;
+  }
+  .improvement:last-child { margin-bottom: 0; }
+  .imp-title { font-size: 12px; font-weight: 600; margin-bottom: 3px; }
+  .imp-text { font-size: 11px; line-height: 1.5; }
+
+  .imp-p { border-color: var(--purple); background: var(--purple-light); }
+  .imp-p .imp-title { color: #3C3489; }
+  .imp-p .imp-text  { color: var(--purple); }
+
+  .imp-c { border-color: #F0997B; background: var(--coral-light); }
+  .imp-c .imp-title { color: var(--brown-dark); }
+  .imp-c .imp-text  { color: var(--coral); }
+
+  .imp-a { border-color: var(--warn); background: var(--amber-light); }
+  .imp-a .imp-title { color: var(--brown-dark); }
+  .imp-a .imp-text  { color: var(--amber); }
+
+  .imp-g { border-color: #5DCAA5; background: var(--green-light); }
+  .imp-g .imp-title { color: #085041; }
+  .imp-g .imp-text  { color: var(--green); }
+
+  /* STATS */
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat-card {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .stat-val { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 400; color: var(--brown); line-height: 1; }
+  .stat-lbl { font-size: 10px; color: var(--text-light); margin-top: 3px; font-weight: 500; }
+
+  /* FOOTER */
+  .footer {
+    background: var(--white);
+    border-top: 1px solid var(--beige);
+    padding: 14px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--text-light);
+  }
+  .footer strong { color: var(--brown); font-weight: 600; }
+
+  /* SCROLL */
+  body::-webkit-scrollbar { width: 6px; }
+  body::-webkit-scrollbar-thumb { background: var(--sand); border-radius: 3px; }
+
+  @media (max-width: 900px) {
+    .main { grid-template-columns: 1fr; }
+    .sidebar { border-top: 1px solid var(--beige); }
+    .header { padding: 20px 24px 18px; }
+    .flow-canvas { padding: 28px 16px 40px; }
+    .trigger-node, .email-card, .branch-area { width: 100%; max-width: 380px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-left">
+    <div class="brand-tag">Lucía Lara Psicología · Estrategia digital</div>
+    <h1>Secuencia email · <em>Cuaderno autoexigencia</em></h1>
+  </div>
+  <div class="header-meta">
+    <span class="meta-pill">4 emails</span>
+    <span class="meta-pill">10 días</span>
+    <span class="meta-pill">Lead magnet · descarga cuaderno</span>
+    <span class="meta-pill">Mailchimp / ActiveCampaign</span>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- ─── FLOW CANVAS ─── -->
+  <div class="flow-canvas">
+    <div class="flow-section-label">Flujo de automatización</div>
+    <div class="flow">
+
+      <!-- TRIGGER -->
+      <div class="trigger-node">
+        <div class="trigger-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <div>
+          <div class="trigger-name">Trigger · Formulario de descarga</div>
+          <div class="trigger-sub">Suscriptora completa el form → entra en la secuencia</div>
+        </div>
+      </div>
+
+      <!-- EMAIL 1 -->
+      <div class="conn"><div class="conn-line"></div><div class="conn-lbl">inmediato</div><div class="conn-line"></div><div class="conn-dot"></div></div>
+
+      <div class="email-card" id="card-1" onclick="selectCard(1)">
+        <div class="card-top">
+          <div class="card-icon" style="background:#534AB7">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16v2.5L12 13 4 6.5V4z"/><path d="M4 6.5V18h16V6.5"/></svg>
+          </div>
+          <div class="card-info">
+            <div class="card-name">Email 1 · Entrega y bienvenida emocional</div>
+            <div class="card-type">Send email · envío inmediato tras descarga</div>
+          </div>
+          <span class="day-badge" style="background:#EEEDFE;color:#534AB7;border:1px solid #AFA9EC">Día 0</span>
+        </div>
+        <div class="card-body">
+          <div class="card-subject">"Tu cuaderno está aquí — y me alegra que hayas llegado"</div>
+          <div class="detail"><div class="det-dot" style="background:#534AB7"></div><div class="det-text">Reconocimiento emocional del gesto de descargar</div></div>
+          <div class="detail"><div class="det-dot" style="background:#534AB7"></div><div class="det-text">CTA único de descarga + instrucción "no en modo tarea"</div></div>
+          <div class="detail"><div class="det-dot" style="background:#534AB7"></div><div class="det-text">Reframe del descanso como rebeldía — siembra filosofía de Lucía</div></div>
+          <div class="tags">
+            <span class="tag t-ok">Tono · excelente</span>
+            <span class="tag t-warn">Sin CTA secundaria</span>
+            <span class="tag t-warn">Algo larga</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- EMAIL 2 -->
+      <div class="conn"><div class="conn-line"></div><div class="conn-lbl">+3 días</div><div class="conn-line"></div><div class="conn-dot"></div></div>
+
+      <div class="email-card" id="card-2" onclick="selectCard(2)">
+        <div class="card-top">
+          <div class="card-icon" style="background:#185FA5">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16v2.5L12 13 4 6.5V4z"/><path d="M4 6.5V18h16V6.5"/></svg>
+          </div>
+          <div class="card-info">
+            <div class="card-name">Email 2 · Storytelling de marca</div>
+            <div class="card-type">Send email · día 3–4</div>
+          </div>
+          <span class="day-badge" style="background:#E6F1FB;color:#185FA5;border:1px solid #85B7EB">Día 3</span>
+        </div>
+        <div class="card-body">
+          <div class="card-subject">"Por qué hice este cuaderno para ti"</div>
+          <div class="detail"><div class="det-dot" style="background:#185FA5"></div><div class="det-text">Historia de pacientes reales → construye autoridad emocional</div></div>
+          <div class="detail"><div class="det-dot" style="background:#185FA5"></div><div class="det-text">"Cuando les pregunto quiénes son... se quedan en silencio" — frase ancla</div></div>
+          <div class="detail"><div class="det-dot" style="background:#185FA5"></div><div class="det-text">Alineación filosófica sin vender — nutre la relación</div></div>
+          <div class="tags">
+            <span class="tag t-ok">Storytelling · muy sólido</span>
+            <span class="tag t-bad">Sin micro-acción al final</span>
+            <span class="tag t-bad">No invita a responder</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- EMAIL 3 -->
+      <div class="conn"><div class="conn-line"></div><div class="conn-lbl">+7 días</div><div class="conn-line"></div><div class="conn-dot"></div></div>
+
+      <div class="email-card" id="card-3" onclick="selectCard(3)">
+        <div class="card-top">
+          <div class="card-icon" style="background:#854F0B">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16v2.5L12 13 4 6.5V4z"/><path d="M4 6.5V18h16V6.5"/></svg>
+          </div>
+          <div class="card-info">
+            <div class="card-name">Email 3 · Normalizar pedir ayuda</div>
+            <div class="card-type">Send email · día 7 · primera CTA hacia terapia</div>
+          </div>
+          <span class="day-badge" style="background:#FAEEDA;color:#854F0B;border:1px solid #EF9F27">Día 7</span>
+        </div>
+        <div class="card-body">
+          <div class="card-subject">"Si algo se ha movido mientras hacías el cuaderno, léeme"</div>
+          <div class="detail"><div class="det-dot" style="background:#854F0B"></div><div class="det-text">Retoma frase del cuaderno → crea continuidad y refuerzo</div></div>
+          <div class="detail"><div class="det-dot" style="background:#854F0B"></div><div class="det-text">Acompañamiento vs. soledad — reduce fricción hacia terapia</div></div>
+          <div class="detail"><div class="det-dot" style="background:#854F0B"></div><div class="det-text">CTA suave → llamada de valoración (primera apertura comercial)</div></div>
+          <div class="tags">
+            <span class="tag t-ok">Timing · perfecto</span>
+            <span class="tag t-ok">CTA suave · coherente</span>
+            <span class="tag t-warn">Cuerpo algo extenso</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- EMAIL 4 -->
+      <div class="conn"><div class="conn-line"></div><div class="conn-lbl">+10 días</div><div class="conn-line"></div><div class="conn-dot"></div></div>
+
+      <div class="email-card" id="card-4" onclick="selectCard(4)">
+        <div class="card-top">
+          <div class="card-icon" style="background:#993C1D">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16v2.5L12 13 4 6.5V4z"/><path d="M4 6.5V18h16V6.5"/></svg>
+          </div>
+          <div class="card-info">
+            <div class="card-name">Email 4 · Conversión directa</div>
+            <div class="card-type">Send email · día 10 · invitación a primera sesión</div>
+          </div>
+          <span class="day-badge" style="background:#FAECE7;color:#993C1D;border:1px solid #F0997B">Día 10</span>
+        </div>
+        <div class="card-body">
+          <div class="card-subject">"¿Estás lista para dar el siguiente paso?"</div>
+          <div class="detail"><div class="det-dot" style="background:#993C1D"></div><div class="det-text">5 señales de identificación · técnica de espejo muy efectiva</div></div>
+          <div class="detail"><div class="det-dot" style="background:#993C1D"></div><div class="det-text">Diferenciador: no listas de espera, proceso único → gestiona objeciones</div></div>
+          <div class="detail"><div class="det-dot" style="background:#993C1D"></div><div class="det-text">Doble CTA: reservar sesión + resolver dudas en llamada</div></div>
+          <div class="tags">
+            <span class="tag t-ok">Técnica espejo · efectiva</span>
+            <span class="tag t-ok">Objeciones · bien trabajadas</span>
+            <span class="tag t-bad">Asunto flojo para conversión</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BIFURCACIÓN -->
+      <div class="conn"><div class="conn-line"></div><div class="conn-lbl">bifurcación por comportamiento</div><div class="conn-line"></div><div class="conn-dot"></div></div>
+
+      <div class="branch-area">
+        <div class="branch-h"></div>
+        <div class="branch-cols">
+          <div class="branch-col">
+            <div class="branch-v"></div>
+            <div class="branch-label" style="background:var(--green-light);color:var(--green);border:1px solid #5DCAA5">Reserva sesión</div>
+            <div class="branch-end branch-ok">
+              <div class="be-name">Confirmación + onboarding</div>
+              <div class="be-sub" style="font-size:10px">Sale de la secuencia · proceso terapéutico</div>
+            </div>
+          </div>
+          <div class="branch-col">
+            <div class="branch-v"></div>
+            <div class="branch-label" style="background:var(--coral-light);color:var(--coral);border:1px solid #F0997B">No convierte</div>
+            <div class="branch-end branch-miss">
+              <div class="be-name">Rama nurturing · pendiente</div>
+              <div class="be-sub" style="font-size:10px">Días 14–21 · no existe aún · mayor fuga del funnel</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── SIDEBAR ─── -->
+  <aside class="sidebar">
+
+    <!-- STATS -->
+    <div class="sidebar-section">
+      <div class="sb-title">Métricas del flujo</div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-val">4</div><div class="stat-lbl">emails en secuencia</div></div>
+        <div class="stat-card"><div class="stat-val">10</div><div class="stat-lbl">días de duración</div></div>
+        <div class="stat-card"><div class="stat-val">1</div><div class="stat-lbl">CTA de conversión</div></div>
+        <div class="stat-card" style="background:var(--coral-light)"><div class="stat-val" style="color:var(--coral)">0</div><div class="stat-lbl" style="color:var(--coral)">ramas de nurturing</div></div>
+      </div>
+    </div>
+
+    <!-- EMAIL DETAIL -->
+    <div class="sidebar-section">
+      <div class="sb-title">Texto del email <span id="selected-label" style="color:var(--brown);font-style:italic;text-transform:none;letter-spacing:0"> — haz clic en un nodo</span></div>
+
+      <div id="empty-state" class="dp-empty">
+        <div class="dp-empty-icon">✉</div>
+        <p>Haz clic en cualquier email del flujo para ver su texto completo aquí.</p>
+      </div>
+
+      <div id="panel-1" class="detail-panel">
+        <div class="dp-subject">"Tu cuaderno está aquí — y me alegra que hayas llegado"</div>
+        <div class="dp-goal-label">Objetivo</div>
+        <div class="dp-goal">Entrega del recurso + reconocimiento emocional + siembra de filosofía terapéutica de Lucía.</div>
+        <div class="dp-body-label">Texto completo</div>
+        <div class="dp-body">Hola [nombre],
+
+Me alegra que estés aquí.
+
+El hecho de que hayas buscado este cuaderno ya dice algo de ti. Que hay una parte que sabe que algo no encaja. Que el ritmo en el que llevas funcionando tiene un coste. Y que quizás ya estás lista para mirarlo.
+
+Aquí tienes tu cuaderno:
+→ [DESCARGAR "¿QUIÉN SOY YO CUANDO NO PRODUZCO?"]
+
+Antes de que lo abras, quiero pedirte una sola cosa.
+
+No lo hagas en modo tarea. No lo termines en un día para poder tacharlo de la lista. No lo rellenes rápido para "tenerlo hecho".
+
+Porque si hay algo que he aprendido después de años trabajando con mujeres que no saben parar, es que el mayor acto de rebeldía no es hacer más — es permitirse hacer las cosas de otra manera.
+
+Este cuaderno está diseñado para ir despacio. Para que puedas parar entre ejercicio y ejercicio. Para que lo que aparezca tenga espacio de ser procesado.
+
+No hay respuestas correctas. Solo las tuyas.
+
+Nos vemos pronto por aquí.
+
+Abrazo fuerte,
+Lucía</div>
+      </div>
+
+      <div id="panel-2" class="detail-panel">
+        <div class="dp-subject">"Por qué hice este cuaderno para ti"</div>
+        <div class="dp-goal-label">Objetivo</div>
+        <div class="dp-goal">Construir autoridad emocional a través del storytelling. Profundizar la relación sin vender. Hacer que la suscriptora se sienta vista y comprendida.</div>
+        <div class="dp-body-label">Texto completo</div>
+        <div class="dp-body">Hola [nombre],
+
+Quiero contarte algo.
+
+Este cuaderno lo desarrollé por un motivo.
+
+Lo hice porque llevo años sentada frente a mujeres que se parecen mucho entre sí. Mujeres capaces, responsables, que sostienen muchas cosas a la vez. Que desde fuera parecen tenerlo todo bajo control. Y que por dentro están agotadas de una forma que ya ni recuerdan cuándo empezó.
+
+Mujeres que cuando les pregunto cómo están, me responden contándome lo que han hecho.
+
+Y cuando les pregunto quiénes son más allá de lo que hacen… Se quedan en silencio.
+
+Ese silencio me importa mucho. Porque en él hay algo que lleva demasiado tiempo sin ser escuchado.
+
+En mi forma de trabajar no busco que mis pacientes sean más productivas ni más organizadas. Busco que puedan hacerse esa pregunta — ¿quién soy yo cuando no produzco? — sin que les dé miedo la respuesta. Que el descanso deje de sentirse como una derrota. Que su valor exista aunque no estén haciendo nada.
+
+Eso es lo que este cuaderno intenta acompañar. Desde un lugar honesto, sin atajos y sin soluciones rápidas.
+
+Porque lo que llevas años construyendo no se transforma en un día. Pero sí puede empezar a moverse con la pregunta correcta.
+
+Espero que el cuaderno te esté dando espacio para hacerlo despacio.
+
+Abrazo fuerte,
+Lucía</div>
+      </div>
+
+      <div id="panel-3" class="detail-panel">
+        <div class="dp-subject">"Si algo se ha movido mientras hacías el cuaderno, léeme"</div>
+        <div class="dp-goal-label">Objetivo</div>
+        <div class="dp-goal">Primer puente real hacia terapia. Normalizar pedir ayuda. Reducir la fricción psicológica de dar el paso. CTA suave a llamada de valoración.</div>
+        <div class="dp-body-label">Texto completo</div>
+        <div class="dp-body">Hola [nombre],
+
+Hay una frase que escribí al final del cuaderno y que me gustaría retomar contigo hoy.
+
+"Este cuaderno es un punto de partida. El proceso real ocurre en la continuidad y en la relación."
+
+La escribí porque lo creo de verdad.
+
+No porque el cuaderno no tenga valor — lo tiene. Sino porque hay algo que ocurre cuando el trabajo se hace acompañada que no puede ocurrir en soledad.
+
+Cuando estamos solas con nuestros patrones, tendemos a verlos siempre desde el mismo ángulo. Desde dentro, todo parece más grande, más fijo, más difícil de mover. Y a veces necesitamos que alguien que está fuera pueda ver lo que nosotras no podemos ver desde donde estamos.
+
+En terapia, desde nuestra forma de trabajar, vemos muy necesario entender y comprender vuestra historia. Sin embargo, con eso no es suficiente. En terapia también trabajamos con lo que se activa en el cuerpo cuando tocamos algo que duele. Con las partes que aparecen cuando baja la guardia. Con la experiencia repetida de ser vista, escuchada y acompañada — que para muchas mujeres que aprendieron a sostenerse solas, es en sí misma una experiencia transformadora.
+
+Quizás mientras hacías el cuaderno algo se removió. Quizás hay una parte de ti que siente que hay más por explorar. Quizás llevas tiempo sabiendo que necesitas un espacio así pero algo — el miedo, la agenda, la voz que dice que no es para ti — te ha frenado hasta ahora.
+
+Si es así, me alegra que estés leyendo esto.
+
+Porque ese movimiento que has sentido no es una señal de que algo va mal. Es una señal de que algo está listo para moverse de verdad.
+
+Y para eso estamos nosotras.
+
+Si te apetece reservar una llamada de valoración, [ENLACE AQUÍ]
+En esa llamada ya te cuento cómo podemos acompañarte.
+
+Abrazo fuerte,
+Lucía</div>
+      </div>
+
+      <div id="panel-4" class="detail-panel">
+        <div class="dp-subject">"¿Estás lista para dar el siguiente paso?"</div>
+        <div class="dp-goal-label">Objetivo</div>
+        <div class="dp-goal">Conversión directa a primera sesión o llamada de valoración. Técnica de espejo con 5 señales de identificación. Gestión de objeciones explícita.</div>
+        <div class="dp-body-label">Texto completo</div>
+        <div class="dp-body">Hola [nombre],
+
+Hoy quiero hacerte una pregunta.
+
+No para que la respondas rápido. Para que te la quedes un momento y notes lo que aparece.
+
+¿Te reconoces en alguna de estas señales?
+
+· Durante el cuaderno han aparecido emociones o recuerdos que sientes que necesitan más espacio del que puedes darte sola.
+
+· Entiendes de dónde viene tu autoexigencia pero sigues sin poder parar — y eso te dice que hay algo más profundo que todavía no has podido tocar.
+
+· Llevas tiempo sabiendo que necesitas un espacio así pero siempre encuentras una razón para posponerlo.
+
+· La parte que cuida, sostiene y resuelve para los demás nunca ha tenido un espacio solo para ella.
+
+· Sientes que algo se ha movido durante este proceso y quieres acompañar ese movimiento de verdad.
+
+Si mientras leías has sentido que alguna de estas frases hablaba de ti — esto es para ti.
+
+En mi consulta trabajamos con mujeres que están en ese punto exacto. Que han empezado a ver algo que antes no podían ver. Que sienten que hay más por explorar. Y que están listas — aunque también tengan miedo — para hacerlo acompañadas.
+
+No trabajo con listas de espera largas ni con procesos estandarizados. Cada proceso es único — a tu ritmo, desde tu historia, con tu forma de ir llegando a las cosas.
+
+Si sientes que es el momento, nos encantaría acompañarte.
+
+Puedes reservar una primera sesión aquí:
+→ [RESERVAR MI PRIMERA SESIÓN]
+
+Si tienes dudas sobre cómo trabajamos o quieres saber si encajamos contigo antes de dar el paso, tranquila que lo abordaremos en esa llamada. Vas a poder hacer todas las preguntas que necesites.
+
+No hay ninguna prisa. Pero si algo en ti sabe que es el momento — confía en eso.
+
+Un abrazo,
+Lucía</div>
+      </div>
+    </div>
+
+    <!-- MEJORAS -->
+    <div class="sidebar-section">
+      <div class="sb-title">Mejoras prioritarias</div>
+
+      <div class="improvement imp-p">
+        <div class="imp-title">Email 2 · añadir micro-CTA al cierre</div>
+        <div class="imp-text">El mejor email termina sin pedirle nada. Una pregunta al final ("¿Te has reconocido en alguna de ellas?") activa respuestas, mejora deliverability y filtra intención.</div>
+      </div>
+      <div class="improvement imp-c">
+        <div class="imp-title">Email 4 · cambiar el asunto</div>
+        <div class="imp-text">Alternativas: "Hay una parte de ti que ya sabe" · "Lo que me dicen las mujeres que más me parecen a ti". El asunto actual activa resistencia en perfiles autoexigentes.</div>
+      </div>
+      <div class="improvement imp-a">
+        <div class="imp-title">Crear rama de no-conversión (días 14–21)</div>
+        <div class="imp-text">La mayor fuga del funnel. Sin esta rama las leads que tardan en decidir — muchas veces las más cualificadas — desaparecen para siempre al llegar al día 10.</div>
+      </div>
+      <div class="improvement imp-g">
+        <div class="imp-title">Implementar tags por engagement en ESP</div>
+        <div class="imp-text">Tag automático para quien abre emails 3 y 4 sin convertir → rama VIP o reactivación personalizada 3 semanas después.</div>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<footer class="footer">
+  <span>Lucía Lara Psicología · <strong>Secuencia cuaderno autoexigencia</strong> · Estrategia Barbara</span>
+  <span>4 emails · días 0, 3, 7, 10 · trigger: descarga cuaderno</span>
+</footer>
+
+<script>
+  let current = null;
+
+  function selectCard(n) {
+    if (current === n) return;
+    if (current) {
+      document.getElementById('card-' + current).classList.remove('active');
+      document.getElementById('panel-' + current).classList.remove('visible');
+    }
+    document.getElementById('empty-state').style.display = 'none';
+    current = n;
+    document.getElementById('card-' + n).classList.add('active');
+    document.getElementById('panel-' + n).classList.add('visible');
+    const labels = { 1:'Día 0', 2:'Día 3', 3:'Día 7', 4:'Día 10' };
+    document.getElementById('selected-label').textContent = ' — ' + labels[n];
+  }
+</script>
+</body>
+</html>
